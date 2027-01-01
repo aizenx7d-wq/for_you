@@ -231,14 +231,15 @@ When I first thought about making this little website, I kept wondering what I s
 `I like you—more than that, I love you. Not in a loud, filmy way, just in a real, heavy, steady way that sits right in my chest. I didn't want another year to start while I kept hiding behind polite words.
 
 So I'm asking you from my whole heart: could you give me one chance to know you? Just one honest chance to stand beside you, listen to you, protect your peace, and show you with actions how deeply I care. One "yes" from you would mean the world to me.`,
+`Before I go any further, I owe you an apology.\n\nI wanted this to reach you right at twelve, but I was late. I spent six whole hours making it, worried the entire time, and in that hurry I may have said too much, too soon. I'm truly sorry if any of it caught you off guard or felt like pressure. That was never what I wanted.\n\nWhile making it, I also realised something: you don't know me, and I don't know you very well either. So why don't we first get to know each other properly?\n\nI know I may be a stranger to you right now, but you could still give me one chance. I'm not asking you to decide anything today, and I'm not forcing you to love me. Take all the time you need.\n\nI really want to know you more. I want to know every little detail about you: what you like, what you don't like, what makes you smile, everything. And I want you to get to know me too.\n\nSo basically, I'm asking you to give me a chance to know you.`,
 `No matter what, I hope 2027 gives you warmth, calm mornings, and every single thing your heart has been waiting for. Thank you for being someone so unforgettable.
 
 Happy New Year, Priye.
 
 With all my heart.`];
 let pg=0;const per=()=>innerWidth>700?2:1;
-function draw(){const n=per();pg-=pg%n;$('#book').innerHTML=PAGES.slice(pg,pg+n).map((t,i)=>`<div class="page paper turn" data-n="${pg+i+1}">${i?'':'<i class="ribbon"></i>'}${t.split('\n\n').map(p=>`<p>${p}</p>`).join('')}</div>`).join('');$('#prev').disabled=!pg;$('#next').textContent=pg+n>=4?'Turn to my question':'Turn the page'}
-function turn(d){const n=per();paper();if(d>0&&pg+n>=4)return go(4);pg=Math.max(0,pg+d*n);draw()}
+function draw(){const n=per();pg-=pg%n;$('#book').innerHTML=PAGES.slice(pg,pg+n).map((t,i)=>`<div class="page paper turn" data-n="${pg+i+1}">${i?'':'<i class="ribbon"></i>'}${t.split('\n\n').map(p=>`<p>${p}</p>`).join('')}</div>`).join('');$('#prev').disabled=!pg;$('#next').textContent=pg+n>=PAGES.length?'Turn to my question':'Turn the page'}
+function turn(d){const n=per();paper();if(d>0&&pg+n>=PAGES.length)return go(4);pg=Math.max(0,pg+d*n);draw()}
 $('#next').onclick=()=>turn(1);$('#prev').onclick=()=>turn(-1);let tx=0;$('#book').ontouchstart=e=>tx=e.touches[0].clientX;$('#book').ontouchend=e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)turn(d<0?1:-1)};
 const env=$('#env');function openEnv(){if(env.className)return;env.className='open';song.pause();noise(.15,.3,1500);setTimeout(paper,500);setTimeout(paper,1300);setTimeout(()=>{$('#intro').hidden=true;$('#diary').hidden=false;draw()},3200)}
 env.onclick=openEnv;env.onkeydown=e=>{if(e.key=='Enter')openEnv()};addEventListener('resize',()=>{if(!$('#diary').hidden)draw()});
