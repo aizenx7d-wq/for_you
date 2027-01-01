@@ -102,6 +102,7 @@ textarea{width:100%;min-height:130px;padding:12px;font:18px/32px 'EB Garamond',s
 <div id="table"></div><p id="wish" aria-live="polite"></p><img class="cat" id="wcat" src="" alt="Cat watching the candles"><button id="n1" data-go="2" hidden>Continue our story</button></section>
 
 <section id="s2"><div class="frame"><i style="top:0;left:2px">❦</i><i style="top:0;right:2px">❦</i><i style="bottom:0;left:2px">❧</i><i style="bottom:0;right:2px">❧</i><div class="mat"><img id="photo" alt="Our photograph"></div></div>
+<p class="hand" style="max-width:400px;color:var(--gold)">I wish I could show you how you look through my eyes</p>
 <div class="paper hand" id="pad" role="button" tabindex="0">A little note, tap to open ✿<br><br>“Bargad tale intezaar tera, main karu kab tak?”</div>
 <div id="player"><div id="disc"></div><div style="flex:1"><b>Kyu Hai Tu Itni Pyari</b><input id="seek" type="range" value="0" max="100" aria-label="Song progress"><div class="row" style="flex-wrap:nowrap"><button id="play">Play</button><input id="vol" type="range" max="1" step=".05" value=".7" aria-label="Volume"></div><small id="songmsg"></small></div></div>
 <button data-go="3">There is a letter for you</button></section>
@@ -138,7 +139,7 @@ const CONFIG={
  cat:"cat.png",
  cats:CATS, // teasing photos; to swap one, set e.g. CATS.shy="mycat.jpg"
  song:SONG,
- endpoint:""          // paste your Formspree URL here, e.g. "https://formspree.io/f/abcdwxyz"
+ endpoint:"https://formspree.io/f/xoewbrwd"          // paste your Formspree URL here, e.g. "https://formspree.io/f/abcdwxyz"
 };
 // ======================
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=(a,b)=>a+Math.random()*(b-a),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
